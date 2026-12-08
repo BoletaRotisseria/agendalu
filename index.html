@@ -71,7 +71,7 @@ h1{font-size:clamp(40px,11vw,56px);line-height:1;margin:10px 0 6px;color:var(--a
 </style>
 <header class="top"><div class="in">
   <div class="row"><p class="date" id="date"></p>
-    <div class="tools"><button class="pill" id="calmBtn" aria-pressed="false">Modo calmo</button><button class="pill" id="sizeBtn" aria-label="Mudar tamanho do texto">Aa</button></div></div>
+    <div class="tools"><button class="pill" id="sizeBtn" aria-label="Mudar tamanho do texto">Aa</button></div></div>
   <div class="hrow"><div><h1 class="rk" id="ttl">Hoje</h1><p class="sub" id="sub"></p></div><span id="hero"></span></div>
   <div class="prog"><div class="bar"><i id="bar"></i></div><span class="pct" id="pct"></span></div>
   <p class="sync"><span id="sync">Salvo neste aparelho</span> · <button class="lnk" id="bkBtn">Fazer backup</button> · <button class="lnk" id="rsBtn">Restaurar</button><input type="file" id="rsIn" accept="application/json,.json" hidden></p>
@@ -331,7 +331,7 @@ function doneBox(list,clear){
 function vHoje(){
   const T=day(),all=F(),open=all.filter(t=>!t.d&&t.date&&t.date<=T).sort(byArea),done=all.filter(t=>t.d&&t.date&&t.dtd===T);
   const ord=[...open.filter(t=>t.q),...open.filter(t=>!t.q)];
-  const calm=prefs.calm,shown=calm?ord.slice(0,3):ord,hid=ord.length-shown.length,old=open.filter(isOld);
+  const calm=false,shown=calm?ord.slice(0,3):ord,hid=ord.length-shown.length,old=open.filter(isOld);
   let h=ord.length?`<button class="fbtn" data-focusall><b>Modo foco</b><span>${ord.length} pra hoje, uma de cada vez</span></button>`:'';
   h+=old.length?`<div class="nudge"><p><b>${old.length} ${old.length>1?'coisas ficaram':'coisa ficou'} de dias anteriores.</b> Tudo bem, acontece. O que fazer?</p><div class="row"><button class="ghost" data-old="keep">Passar pra hoje</button><button class="ghost" data-old="geral">Tirar a data (Geral)</button></div></div>`:'';
   const sq=shown.filter(t=>t.q),sr=shown.filter(t=>!t.q);
@@ -409,7 +409,7 @@ function render(){
   $('#sub').textContent=prefs.area?(sub?`${vn} · ${sub}`:vn):sub;$('#sub').hidden=!$('#sub').textContent;
   $('#bar').style.width=(r.tot?Math.round(r.done/r.tot*100):0)+'%';
   $('#pct').textContent=!r.tot?(v==='geral'?'Nenhuma pendência':'Nada marcado'):r.done===r.tot?'Tudo feito. Descanse.':`${r.done} de ${r.tot} feitas`;
-  $('#calmBtn').hidden=v!=='hoje';$('#calmBtn').setAttribute('aria-pressed',prefs.calm);
+  
   const all=[...tasks.values()],pendToday=a=>all.filter(t=>(!a||t.a===a)&&!t.d&&t.date&&t.date<=T).length;
   $('#areas').innerHTML=[['','Todas']].concat(AREAS).map(([k,n])=>{const c=pendToday(k);return `<button class="ac" data-area="${k}" style="--c:${k?`var(--ar-${k})`:'var(--all)'}" aria-pressed="${prefs.area===k}">${ill(k||'all')}${esc(n)}${c?`<b>${c}</b>`:''}</button>`}).join('');
   $('#view').innerHTML=r.h;
@@ -440,7 +440,7 @@ $('#view').onclick=e=>{
 $('#view').addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.done')){prefs.doneOpen=e.target.open;savePrefs()}},true);
 $('#areas').onclick=e=>{const b=e.target.closest('[data-area]');if(!b)return;prefs.area=prefs.area===b.dataset.area?'':b.dataset.area;savePrefs();resetAdd();render()};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;prefs.view=b.dataset.view;savePrefs();resetAdd();render();scrollTo({top:0})};
-$('#calmBtn').onclick=()=>{prefs.calm=!prefs.calm;savePrefs();render()};
+
 const applySize=()=>document.documentElement.style.setProperty('--fs',SIZES[prefs.size]+'px');
 $('#sizeBtn').onclick=()=>{prefs.size=(prefs.size+1)%SIZES.length;savePrefs();applySize()};
 

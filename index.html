@@ -67,14 +67,15 @@ h1{font-size:clamp(40px,11vw,56px);line-height:1;margin:10px 0 6px;color:var(--a
 .bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--a);border-radius:inherit;transition:width .5s}
 .pct{font-size:.8em;white-space:nowrap;color:var(--mute)}
+.mw{position:relative}.menu{position:absolute;right:0;top:44px;z-index:15;display:grid;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0/.12);padding:6px}.menu[hidden]{display:none}.menu button{border:0;background:none;text-align:left;padding:12px 12px;border-radius:8px;font-size:.9em;min-height:44px}.menu button:active{background:var(--line)}
 .sync{margin:10px 0 0;font-size:.75em;color:var(--mute)}.lnk{border:0;background:none;padding:6px 0;font-size:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 </style>
 <header class="top"><div class="in">
   <div class="row"><p class="date" id="date"></p>
-    <div class="tools"><button class="pill" id="sizeBtn" aria-label="Mudar tamanho do texto">Aa</button></div></div>
+    <div class="tools"><button class="pill" id="sizeBtn" aria-label="Mudar tamanho do texto">Aa</button><span class="mw"><button class="pill" id="moreBtn" aria-label="Mais opções" aria-expanded="false">⋯</button><span class="menu" id="menu" hidden><button id="bkBtn">Fazer backup</button><button id="rsBtn">Restaurar backup</button></span></span></div></div>
   <div class="hrow"><div><h1 class="rk" id="ttl">Hoje</h1><p class="sub" id="sub"></p></div><span id="hero"></span></div>
   <div class="prog"><div class="bar"><i id="bar"></i></div><span class="pct" id="pct"></span></div>
-  <p class="sync"><span id="sync">Salvo neste aparelho</span> · <button class="lnk" id="bkBtn">Fazer backup</button> · <button class="lnk" id="rsBtn">Restaurar</button><input type="file" id="rsIn" accept="application/json,.json" hidden></p>
+  <span id="sync" hidden></span><input type="file" id="rsIn" accept="application/json,.json" hidden>
 </div></header>
 
 <style>
@@ -503,10 +504,12 @@ $('#comp').addEventListener('focusin',()=>{document.body.classList.add('typing')
 $('#comp').addEventListener('focusout',()=>setTimeout(()=>{if(!$('#comp').contains(document.activeElement))document.body.classList.remove('typing')},120));
 if(vv){vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 /* backup */
-$('#bkBtn').onclick=async()=>{const data=JSON.stringify({app:'agenda',v:2,em:new Date().toISOString(),tasks:[...tasks.values()]},null,1);const name='agenda-backup-'+day()+'.json';const file=new File([data],name,{type:'application/json'});
+$('#moreBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.hidden=!m.hidden;$('#moreBtn').setAttribute('aria-expanded',!m.hidden)};
+document.addEventListener('click',e=>{if(!e.target.closest('.mw'))$('#menu').hidden=true});
+$('#bkBtn').onclick=async()=>{$('#menu').hidden=true;const data=JSON.stringify({app:'agenda',v:2,em:new Date().toISOString(),tasks:[...tasks.values()]},null,1);const name='agenda-backup-'+day()+'.json';const file=new File([data],name,{type:'application/json'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Backup da agenda'});toast('Backup pronto. Guarde no Arquivos ou mande pra você.');return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Backup baixado.')};
-$('#rsBtn').onclick=()=>$('#rsIn').click();
+$('#rsBtn').onclick=()=>{$('#menu').hidden=true;$('#rsIn').click()};
 $('#rsIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.tasks;if(!Array.isArray(arr))throw 0;let n=0;arr.forEach(t=>{if(t&&t.id&&typeof t.t==='string'){put(mig(t)||t);n++}});render();toast(`${n} tarefa${n===1?'':'s'} restaurada${n===1?'':'s'}`)}catch(_){toast('Esse arquivo não é um backup da agenda.')}e.target.value=''};
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 applySize();render();

@@ -72,7 +72,7 @@ h1{font-size:clamp(40px,11vw,56px);line-height:1;margin:10px 0 6px;color:var(--a
 </style>
 <header class="top"><div class="in">
   <div class="row"><p class="date" id="date"></p>
-    <div class="tools"><button class="pill" id="sizeBtn" aria-label="Mudar tamanho do texto">Aa</button><span class="mw"><button class="pill" id="moreBtn" aria-label="Mais opções" aria-expanded="false">⋯</button><span class="menu" id="menu" hidden><button id="bkBtn">Fazer backup</button><button id="rsBtn">Restaurar backup</button></span></span></div></div>
+    <div class="tools"><button class="pill" id="sizeBtn" aria-label="Mudar tamanho do texto">Aa</button><span class="mw"><button class="pill" id="moreBtn" aria-label="Mais opções" aria-expanded="false">⋯</button><span class="menu" id="menu" hidden><button id="blkBtn">Colar lista de tarefas</button><button id="bkBtn">Fazer backup</button><button id="rsBtn">Restaurar backup</button></span></span></div></div>
   <div class="hrow"><div><h1 class="rk" id="ttl">Hoje</h1><p class="sub" id="sub"></p></div><span id="hero"></span></div>
   <div class="prog"><div class="bar"><i id="bar"></i></div><span class="pct" id="pct"></span></div>
   <span id="sync" hidden></span><input type="file" id="rsIn" accept="application/json,.json" hidden>
@@ -165,9 +165,15 @@ body.typing .comp{bottom:var(--kb,0px);padding-bottom:calc(8px + env(safe-area-i
 </div></main>
 
 <style>
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:524px;margin:14px auto 0;width:calc(100% - 36px);padding:3px;border-radius:14px;background:light-dark(#F2F2F3,#26262A)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:524px;margin:14px auto 0;width:calc(100% - 36px);padding:3px;border-radius:14px;background:light-dark(#F2F2F3,#26262A)}
 .tabs button{border:0;background:none;border-radius:11px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:1px;color:var(--ink);font-size:.9em}
 .tabs button[aria-current=true]{background:#D17089;color:#F0D385;font-weight:600;box-shadow:0 1px 3px rgb(0 0 0/.08),0 0 0 .5px rgb(0 0 0/.04)}
+.yr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mc{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;background:var(--card);text-align:left;display:grid;align-content:start;gap:4px;min-height:118px}
+.mc.cur{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}.mc.past{opacity:.6}
+.mc h3{margin:0;font-family:'Perfectly Nineties',Georgia,serif;font-weight:400;font-synthesis:none;font-size:1.35em;line-height:1.1;color:var(--ink)}.mc.cur h3{color:var(--a)}
+.mc .n{font-size:.75em;color:var(--mute)}.mc .it{font-size:.78em;line-height:1.3;display:flex;gap:6px;align-items:baseline;min-width:0}.mc .it i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);transform:translateY(-1px)}.mc .it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.yh h2{margin:0;font-family:'Perfectly Nineties',Georgia,serif;font-weight:400;font-size:1.6em}.yh button{width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--mute)}
 .tabs .cnt{font-size:.78em;color:inherit;opacity:.8;font-weight:400;font-variant-numeric:tabular-nums;min-height:1.2em}
 </style>
 <div class="comp" id="comp">
@@ -204,6 +210,11 @@ body.typing .comp{bottom:var(--kb,0px);padding-bottom:calc(8px + env(safe-area-i
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .prim{grid-column:1/-1;min-height:52px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
 .del{color:var(--red)}.del.arm{background:var(--red);color:#fff;border-color:var(--red)}
+.bhint{margin:0 0 12px;font-size:.85em;color:var(--mute);line-height:1.45}.bprev{margin:10px 0 0;font-size:.85em;color:var(--mute)}#bT{font-family:inherit;font-weight:400;font-size:max(16px,1em);line-height:1.5}
+.hol{display:inline-block;margin-left:8px;font-family:'Work Sans',sans-serif;font-size:.55em;font-weight:500;color:#C2364A;background:#FBE6E9;padding:3px 8px;border-radius:6px;vertical-align:middle;border:0}
+.cd.hd b{color:#DB4453}.cd.hd::after{content:'';display:block;width:14px;height:2px;border-radius:1px;background:#DB4453;margin-top:-2px}
+.mc .hl{font-size:.72em;color:#C2364A}
+.holbar{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:#FBE6E9;color:#A42B3D;font-size:.9em}
 .closeb{width:100%;margin-top:10px;min-height:48px;border:0;background:none;color:var(--mute);font-weight:600}
 </style>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-x></div>
@@ -235,6 +246,16 @@ body.typing .comp{bottom:var(--kb,0px);padding-bottom:calc(8px + env(safe-area-i
 .toast button{min-height:40px;border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;padding:0 8px}
 .toast button[hidden]{display:none}
 </style>
+<div class="sheet" id="bulk" hidden><div class="scrim" data-bx></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Colar lista de tarefas"><div class="grab"></div>
+    <h2 class="rk" style="margin:4px 0 6px;font-size:1.6em">Colar lista</h2>
+    <p class="bhint">Uma tarefa por linha. Pode escrever o dia (“sexta”, “15/12”) e a área no começo (“Casa: trocar lâmpada”). Uma linha só com o nome da área (“Filhos:”) vale para as linhas de baixo, até uma linha em branco. Comece com “feriado” para marcar um feriado. Sem dia, vai para o Geral.</p>
+    <textarea id="bT" rows="10" placeholder="Casa:&#10;trocar lâmpada&#10;mercado sexta&#10;&#10;Galeria: montar exposição 15/12&#10;Ligar pro papai amanhã&#10;feriado Aniversário de Indaiatuba 09/12"></textarea>
+    <h3>Área para as linhas sem área</h3><label class="sel" id="bAW"><i class="dot"></i><select id="bA" aria-label="Área padrão"></select></label>
+    <p class="bprev" id="bP"></p>
+    <div class="acts"><button class="prim" id="bGo">Adicionar tudo</button></div>
+    <button class="closeb" data-bx>Cancelar</button>
+  </div></div>
 <div class="focus" id="focus" hidden role="dialog" aria-modal="true" aria-label="Modo foco">
   <button class="pill fx" id="fClose">Sair do foco</button>
   <div id="fIll"></div><p class="flab" id="fA">Agora, só isso:</p><h2 class="rk" id="fT"></h2><p class="fstep" id="fStep"></p>
@@ -251,7 +272,7 @@ const AREAS=[['pessoal','Vida pessoal'],['boleta','Boleta'],['estacao','Estaçã
 const AIDX=Object.fromEntries(AREAS.map((a,i)=>[a[0],i]));
 const ill=k=>`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true" style="--c:${k==='all'?'var(--all)':`var(--ar-${k})`}"><use href="#i-${k}"/></svg>`;
 const AN=k=>(AREAS.find(a=>a[0]===k)||AREAS[0])[1];
-const VIEWS=[['hoje','Hoje','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['semana','Semana','<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2"/>'],['mes','Mês','<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 13.5h.01M11 13.5h.01M15 13.5h.01M7 17h.01M11 17h.01M15 17h.01"/>'],['geral','Geral','<path d="M4 7h16M4 12h16M4 17h10"/>']];
+const VIEWS=[['hoje','Hoje','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['semana','Semana','<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2"/>'],['mes','Mês','<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 13.5h.01M11 13.5h.01M15 13.5h.01M7 17h.01M11 17h.01M15 17h.01"/>'],['ano','Ano','<path d="M4 4h16v16H4z"/>'],['geral','Geral','<path d="M4 7h16M4 12h16M4 17h10"/>']];
 const EN=['leve','média','pesada'];
 const CHEERS=['Uma a menos na cabeça','Feito. Boa!','Mandou bem','Pronto, riscada','Isso aí','Mais uma!'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -281,7 +302,14 @@ const cache=()=>{try{localStorage.setItem(LS,JSON.stringify([...tasks.values()])
 const sync=ok=>{$('#sync').textContent=ok?'Salvo na sua conta — aparece em qualquer aparelho':'Salvo neste aparelho'};
 function put(t){t.u=Date.now();tasks.set(t.id,t);cache();if(col)col.doc(t.id).set(t).catch(()=>sync(false));else{pend.add(t.id);pendDel.delete(t.id)}}
 function del(id){tasks.delete(id);cache();if(col)col.doc(id).delete().catch(()=>sync(false));else{pendDel.add(id);pend.delete(id)}}
-const F=()=>[...tasks.values()].filter(t=>!prefs.area||t.a===prefs.area);
+const F=()=>[...tasks.values()].filter(t=>!t.fer&&(!prefs.area||t.a===prefs.area));
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return new Date(y,Math.floor(x/31)-1,(x%31)+1)}
+const HC={};
+function hols(y){if(HC[y])return HC[y];const H={},f=(m,d,n)=>{H[y+'-'+pad(m)+'-'+pad(d)]=n};
+  f(1,1,'Ano Novo');f(4,21,'Tiradentes');f(5,1,'Dia do Trabalho');f(7,9,'Revolução Constitucionalista (SP)');f(9,7,'Independência');f(10,12,'N. Sra. Aparecida');f(11,2,'Finados');f(11,15,'Proclamação da República');f(11,20,'Consciência Negra');f(12,25,'Natal');
+  const e=easter(y),r=(n,nm)=>{const x=new Date(e);x.setDate(x.getDate()+n);H[day(x)]=nm};r(-48,'Carnaval');r(-47,'Carnaval');r(-2,'Sexta-feira Santa');r(0,'Páscoa');r(60,'Corpus Christi');return HC[y]=H}
+function hol(s){const c=[...tasks.values()].find(t=>t.fer&&t.date===s);return c?{n:c.t,id:c.id}:(hols(+s.slice(0,4))[s]?{n:hols(+s.slice(0,4))[s]}:null)}
+const holTag=s=>{const h=hol(s);return h?(h.id?`<button class="hol" data-hdel="${esc(h.id)}" aria-label="Remover feriado ${esc(h.n)}">${esc(h.n)} ×</button>`:`<span class="hol">${esc(h.n)}</span>`):''};
 const maxO=()=>[...tasks.values()].reduce((m,t)=>Math.max(m,t.o||0),0);
 const minO=()=>[...tasks.values()].reduce((m,t)=>Math.min(m,t.o||0),0);
 const isOld=t=>!t.d&&t.date&&t.date<day();
@@ -321,7 +349,7 @@ function grouped(list,o={}){
 function dayBlock(d){
   const T=day(),items=F().filter(t=>t.date===d).sort(byDone);
   const lab=dayLabel(d),small=(d===T||d===addDays(T,1)||d===addDays(T,-1))?`<small>${esc(cap(wd(d)))}, ${esc(dm(d))}</small>`:'';
-  return `<section class="day${d===T?' is-today':''}"><div class="dh"><h2 class="rk">${esc(lab)}${small}</h2><button class="dplus" data-addday="${d}" aria-label="Adicionar em ${esc(lab)}">+</button></div>${items.length?`<ul class="list">${items.map(t=>card(t,{nd:1})).join('')}</ul>`:'<p class="free">Livre</p>'}</section>`;
+  return `<section class="day${d===T?' is-today':''}"><div class="dh"><h2 class="rk">${esc(lab)}${small}${holTag(d)}</h2><button class="dplus" data-addday="${d}" aria-label="Adicionar em ${esc(lab)}">+</button></div>${items.length?`<ul class="list">${items.map(t=>card(t,{nd:1})).join('')}</ul>`:'<p class="free">Livre</p>'}</section>`;
 }
 function doneBox(list,clear){
   if(!list.length)return '';
@@ -333,7 +361,8 @@ function vHoje(){
   const T=day(),all=F(),open=all.filter(t=>!t.d&&t.date&&t.date<=T).sort(byArea),done=all.filter(t=>t.d&&t.date&&t.dtd===T);
   const ord=[...open.filter(t=>t.q),...open.filter(t=>!t.q)];
   const calm=false,shown=calm?ord.slice(0,3):ord,hid=ord.length-shown.length,old=open.filter(isOld);
-  let h=ord.length?`<button class="fbtn" data-focusall><b>Modo foco</b><span>${ord.length} pra hoje, uma de cada vez</span></button>`:'';
+  let h=hol(T)?`<p class="holbar">Hoje é feriado: <b>${esc(hol(T).n)}</b></p>`:'';
+  h+=ord.length?`<button class="fbtn" data-focusall><b>Modo foco</b><span>${ord.length} pra hoje, uma de cada vez</span></button>`:'';
   h+=old.length?`<div class="nudge"><p><b>${old.length} ${old.length>1?'coisas ficaram':'coisa ficou'} de dias anteriores.</b> Tudo bem, acontece. O que fazer?</p><div class="row"><button class="ghost" data-old="keep">Passar pra hoje</button><button class="ghost" data-old="geral">Tirar a data (Geral)</button></div></div>`:'';
   const sq=shown.filter(t=>t.q),sr=shown.filter(t=>!t.q);
   if(open.length)h+=(sq.length?`<h2 class="sh rk">Rápidas</h2><p>Menos de 5 min cada. Começa por aqui pra pegar embalo.</p><ul class="list">${sq.map(t=>card(t)).join('')}</ul>${sr.length?'<h2 class="sh2 rk">Resto de hoje</h2>':''}`:'')+grouped(sr)+(hid?`<p class="more">+${hid} guardada${hid>1?'s':''}. Uma coisa de cada vez.<br><button class="ghost" data-showall>Ver todas</button></p>`:'');
@@ -349,9 +378,19 @@ function vMes(){
   if(!monthSel)monthSel=T;
   const all=F(),pre=day(first).slice(0,7),inM=all.filter(t=>t.date&&t.date.slice(0,7)===pre);
   let cells='<span></span>'.repeat(lead);
-  for(let d=1;d<=n;d++){const s=day(new Date(y,m,d)),ar=[...new Set(inM.filter(t=>t.date===s&&!t.d).sort(byArea).map(t=>t.a))].slice(0,4);cells+=`<button class="cd${s===T?' td':''}${s===monthSel?' sl':''}" data-sel="${s}" aria-label="${esc(dayLabel(s))}"><b>${d}</b><span class="dots">${ar.map(a=>`<i style="background:var(--ar-${a})"></i>`).join('')}</span></button>`}
+  for(let d=1;d<=n;d++){const s=day(new Date(y,m,d)),ar=[...new Set(inM.filter(t=>t.date===s&&!t.d).sort(byArea).map(t=>t.a))].slice(0,4);cells+=`<button class="cd${s===T?' td':''}${s===monthSel?' sl':''}${hol(s)?' hd':''}" data-sel="${s}" aria-label="${esc(dayLabel(s))}"><b>${d}</b><span class="dots">${ar.map(a=>`<i style="background:var(--ar-${a})"></i>`).join('')}</span></button>`}
   const name=cap(first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
   return {h:`<div class="cal"><div class="ch"><button data-mo="-1" aria-label="Mês anterior">‹</button><h2 class="rk">${esc(name)}</h2><button data-mo="1" aria-label="Próximo mês">›</button></div><div class="wk">${['S','T','Q','Q','S','S','D'].map(x=>`<span>${x}</span>`).join('')}</div><div class="grid">${cells}</div></div>${dayBlock(monthSel)}`,done:inM.filter(t=>t.d).length,tot:inM.length,name};
+}
+let yOff=0;
+const hl=pre=>{const y=+pre.slice(0,4),out=[];const n=new Date(y,+pre.slice(5,7),0).getDate();for(let d=1;d<=n;d++){const s=pre+'-'+pad(d),h=hol(s);if(h)out.push(`<span class="hl">${d} · ${esc(h.n)}</span>`)}return out.join('')};
+function vAno(){
+  const T=day(),now=new Date(),y=now.getFullYear()+yOff,all=F().filter(t=>t.date&&t.date.slice(0,4)===String(y));
+  const cards=[...Array(12)].map((_,m)=>{const pre=y+'-'+pad(m+1),l=all.filter(t=>t.date.slice(0,7)===pre),open=l.filter(t=>!t.d).sort((a,b)=>a.date.localeCompare(b.date)||byArea(a,b));
+    const nm=cap(new Date(y,m,1).toLocaleDateString('pt-BR',{month:'long'})),cur=pre===T.slice(0,7),past=pre<T.slice(0,7);
+    const its=open.slice(0,3).map(t=>`<span class="it" style="--c:var(--ar-${esc(t.a)})"><i></i><span>${esc(t.t)}</span></span>`).join('');
+    return `<button class="mc${cur?' cur':''}${past?' past':''}" data-ym="${pre}"><h3>${esc(nm)}</h3><span class="n">${open.length?`${open.length} pendente${open.length>1?'s':''}`:l.length?'tudo feito':'livre'}</span>${its}${open.length>3?`<span class="n">+${open.length-3}</span>`:''}${hl(pre)}</button>`}).join('');
+  return {h:`<div class="yh"><button data-yo="-1" aria-label="Ano anterior">‹</button><h2>${y}</h2><button data-yo="1" aria-label="Próximo ano">›</button></div><div class="yr">${cards}</div>`,done:all.filter(t=>t.d).length,tot:all.length,name:''};
 }
 function vGeral(){
   const all=F().filter(t=>!t.date),open=all.filter(t=>!t.d).sort(byArea),done=all.filter(t=>t.d);
@@ -388,10 +427,12 @@ function parse(v){
   else if(m=cut(new RegExp(P+'(\\d{1,2})/(\\d{1,2})(?:/(\\d{2,4}))?(?=\\s|$|[.,!])'))){const d=+m[1],mo=+m[2];let y=m[3]?+m[3]:pd(T).getFullYear();if(y<100)y+=2000;if(d>=1&&d<=31&&mo>=1&&mo<=12){let s=day(new Date(y,mo-1,d));if(!m[3]&&s<T)s=day(new Date(y+1,mo-1,d));date=s}}
   else if(m=cut(new RegExp(P+'dia\\s+(\\d{1,2})(?=\\s|$|[.,!])'))){const d=+m[1],x=pd(T);if(d>=1&&d<=31){let s=day(new Date(x.getFullYear(),x.getMonth(),d));if(s<T)s=day(new Date(x.getFullYear(),x.getMonth()+1,d));date=s}}
   else if(m=cut(new RegExp(P+'(domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:[- ]feira)?(?=\\s|$|[.,!])'))){const w=WD.indexOf(m[1]);let n=(w-pd(T).getDay()+7)%7;date=addDays(T,n)}
-  return {txt:txt||v,date,q};
+  let fer=false;if(/^feriado\b/.test(fold(txt))){fer=true;txt=txt.replace(/^\s*feriado\s*[:\-–]?\s*/i,'')||'Feriado'}
+  return {txt:txt||v,date,q,fer};
 }
 $('#add').onsubmit=e=>{e.preventDefault();const raw=$('#newT').value.trim();if(!raw)return;const p=parse(raw),v=p.txt;
   const a=addState.a||prefs.area||prefs.lastArea||'pessoal',d=p.date||addState.d||defDate(),date=d==='none'||d==='pick'?null:d;
+  if(p.fer){if(!date){toast('Escreva a data do feriado, ex: feriado Aniversário da cidade 09/12');return}put({id:newId(),t:v,a,date,d:false,fer:true,o:0,c:Date.now(),s:[],e:0,n:'',v:2});$('#newT').value='';render();toast(`Feriado marcado: ${dayLabel(date)}`);return}
   put({id:newId(),t:v,a,date,d:false,q:p.q,o:maxO()+1,c:Date.now(),s:[],e:0,n:'',v:2});
   prefs.lastArea=a;savePrefs();$('#newT').value='';render();
   toast(`Anotado em ${AN(a)} · ${date?dayLabel(date):'Geral'}`)};
@@ -403,8 +444,8 @@ function render(){
   document.body.dataset.area=prefs.area||'all';
   const hr=new Date().getHours();
   $('#date').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+', Luciana · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  const r=v==='hoje'?vHoje():v==='semana'?vSemana():v==='mes'?vMes():vGeral();
-  const T=day(),sub=v==='hoje'?'':v==='semana'?`Próximos 7 dias · ${dm(T)} a ${dm(addDays(T,6))}`:v==='mes'?r.name:'Sem data, sem pressa. Toque em → hoje quando for a hora.';
+  const r=v==='hoje'?vHoje():v==='semana'?vSemana():v==='mes'?vMes():v==='ano'?vAno():vGeral();
+  const T=day(),sub=v==='hoje'?'':v==='semana'?`Próximos 7 dias · ${dm(T)} a ${dm(addDays(T,6))}`:v==='mes'||v==='ano'?r.name:'Sem data, sem pressa. Toque em → hoje quando for a hora.';
   $('#ttl').textContent=prefs.area?AN(prefs.area):vn;
   $('#hero').innerHTML=ill(prefs.area||'all');
   $('#sub').textContent=prefs.area?(sub?`${vn} · ${sub}`:vn):sub;$('#sub').hidden=!$('#sub').textContent;
@@ -416,7 +457,7 @@ function render(){
   $('#view').innerHTML=r.h;
   fillAdd();
   const F0=F();
-  $('#tabs').innerHTML=VIEWS.map(([k,n,ic])=>{const e7=addDays(T,6),mo=T.slice(0,7),c=F0.filter(t=>!t.d&&(k==='hoje'?t.date&&t.date<=T:k==='semana'?t.date&&t.date>=T&&t.date<=e7:k==='mes'?t.date&&t.date.slice(0,7)===mo:!t.date)).length;return `<button data-view="${k}" aria-current="${k===v}">${n}<span class="cnt">${c}</span></button>`}).join('');
+  $('#tabs').innerHTML=VIEWS.map(([k,n,ic])=>{const e7=addDays(T,6),mo=T.slice(0,7),c=F0.filter(t=>!t.d&&(k==='hoje'?t.date&&t.date<=T:k==='semana'?t.date&&t.date>=T&&t.date<=e7:k==='mes'?t.date&&t.date.slice(0,7)===mo:k==='ano'?t.date&&t.date.slice(0,4)===T.slice(0,4):!t.date)).length;return `<button data-view="${k}" aria-current="${k===v}">${n}<span class="cnt">${c}</span></button>`}).join('');
   justId=null;
 }
 
@@ -428,6 +469,9 @@ $('#view').onclick=e=>{
   if(b.hasAttribute('data-showall')){prefs.calm=false;savePrefs();render();return}
   if(b.hasAttribute('data-focusall')){const T=day(),o=F().filter(t=>!t.d&&t.date&&t.date<=T).sort(byArea);fQ=[...o.filter(t=>t.q),...o.filter(t=>!t.q)].map(t=>t.id);if(fQ.length)openFocus(fQ[0],true);return}
   if(b.dataset.go){prefs.view=b.dataset.go;savePrefs();resetAdd();render();return}
+  if(b.dataset.hdel){const t=tasks.get(b.dataset.hdel);if(t){const bf=clone(t);del(t.id);render();toast('Feriado removido',()=>put(bf))}return}
+  if(b.dataset.yo){yOff+=+b.dataset.yo;render();return}
+  if(b.dataset.ym){const [yy,mm]=b.dataset.ym.split('-').map(Number),n=new Date();mOff=(yy-n.getFullYear())*12+(mm-1-n.getMonth());monthSel=mOff===0?day():day(new Date(yy,mm-1,1));prefs.view='mes';savePrefs();resetAdd();render();scrollTo({top:0});return}
   if(b.dataset.sel){monthSel=b.dataset.sel;addState.d=null;render();return}
   if(b.dataset.mo){mOff+=+b.dataset.mo;const x=new Date();const f=new Date(x.getFullYear(),x.getMonth()+mOff,1);monthSel=mOff===0?day():day(f);addState.d=null;render();return}
   if(b.dataset.addday){addState.d=b.dataset.addday;fillAdd();$('#newT').focus();return}
@@ -512,6 +556,25 @@ $('#bkBtn').onclick=async()=>{$('#menu').hidden=true;const data=JSON.stringify({
 $('#rsBtn').onclick=()=>{$('#menu').hidden=true;$('#rsIn').click()};
 $('#rsIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.tasks;if(!Array.isArray(arr))throw 0;let n=0;arr.forEach(t=>{if(t&&t.id&&typeof t.t==='string'){put(mig(t)||t);n++}});render();toast(`${n} tarefa${n===1?'':'s'} restaurada${n===1?'':'s'}`)}catch(_){toast('Esse arquivo não é um backup da agenda.')}e.target.value=''};
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if(!$('#moreBtn').onclick){$('#moreBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.hidden=!m.hidden;$('#moreBtn').setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!e.target.closest('.mw'))$('#menu').hidden=true})}
+/* colar lista */
+const foldS=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const AREA_ALIASES=AREAS.map(([k,n])=>[k,[foldS(n),foldS(k)].concat(k==='pais'?['mamae','papai','pais','mae','pai']:k==='pessoal'?['pessoal','vida']:k==='estacao'?['estacao','estacao sp']:[])]);
+function areaOf(x){const f=foldS(x);for(const [k,al] of AREA_ALIASES)if(al.includes(f))return k;return null}
+function bulkParse(){const lines=$('#bT').value.split(/\n/);let cur=null;const out=[];
+  for(let raw of lines){if(!raw.trim()){cur=null;continue}let l=raw.replace(/^\s*(?:[-•*·>]|\d+[.)]|\[\s?x?\])\s*/i,'').trim();if(!l)continue;
+    const hm=l.match(/^([^:]{2,30}):\s*(.*)$/);if(hm&&areaOf(hm[1])){if(!hm[2].trim()){cur=areaOf(hm[1]);continue}l=hm[2].trim();out.push({...parse(l),a:areaOf(hm[1])});continue}
+    out.push({...parse(l),a:cur})}
+  return out}
+function bulkPrev(){const it=bulkParse(),f=it.filter(x=>x.fer).length,n=it.length-f;$('#bP').textContent=it.length?`${n} tarefa${n===1?'':'s'}${f?` e ${f} feriado${f>1?'s':''}`:''} pra adicionar`:''}
+$('#blkBtn').onclick=()=>{$('#menu').hidden=true;const a=prefs.area||prefs.lastArea||'pessoal';$('#bA').innerHTML=AREAS.map(([k,n])=>`<option value="${k}"${k===a?' selected':''}>${esc(n)}</option>`).join('');$('#bAW').style.setProperty('--c',`var(--ar-${a})`);bulkPrev();$('#bulk').hidden=false;setTimeout(()=>$('#bT').focus(),50)};
+$('#bA').onchange=e=>$('#bAW').style.setProperty('--c',`var(--ar-${e.target.value})`);
+$('#bT').oninput=bulkPrev;
+$('#bulk').onclick=e=>{if(e.target.closest('[data-bx]'))$('#bulk').hidden=true};
+$('#bGo').onclick=()=>{const it=bulkParse();if(!it.length){toast('Cole ou escreva pelo menos uma linha');return}const def=$('#bA').value,ids=[];let o=maxO(),nf=0,nt=0;
+  it.forEach(x=>{const date=x.date==='none'?null:(x.date||null);if(x.fer){if(!date)return;const t={id:newId(),t:x.txt,a:def,date,d:false,fer:true,o:0,c:Date.now(),s:[],e:0,n:'',v:2};put(t);ids.push(t.id);nf++;return}
+    const t={id:newId(),t:x.txt,a:x.a||def,date,d:false,q:x.q,o:++o,c:Date.now(),s:[],e:0,n:'',v:2};put(t);ids.push(t.id);nt++});
+  $('#bT').value='';$('#bulk').hidden=true;render();toast(`${nt} tarefa${nt===1?'':'s'} adicionada${nt===1?'':'s'}${nf?` e ${nf} feriado${nf>1?'s':''}`:''}`,()=>{ids.forEach(del);render()})};
 applySize();render();
 
 /* ---------- salvar na conta do Claude ---------- */
